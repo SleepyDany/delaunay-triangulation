@@ -1,9 +1,8 @@
-#include <format>
-#include <iostream>
+#include "Log/Log.h"
 
 int main()
 {
-	std::cout << std::format("Hello World!");
-	
+	LogDetails::TestFormattedLog();
+
 	return 0;
 }
