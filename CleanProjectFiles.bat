@@ -1,12 +1,14 @@
-echo off
+@echo off
 
 set ProjectPath=%~dp0
 set ThirdPartyPath=%ProjectPath%/ThirdParty
 
 echo --- Clean DelaunayTriangulation project files ----------
-echo .
+echo:
 
-call %ThirdPartyPath%/premake/premake5.exe --file=%ProjectPath%/ProjectScript.lua clean
+call %ThirdPartyPath%/premake/premake5.exe --verbose --file=%ProjectPath%/ProjectScript.lua clean
 
-echo .
-echo --- Cleaning complete -----------------------------------
+echo:
+echo --- Cleaning complete ----------------------------------
+
+pause

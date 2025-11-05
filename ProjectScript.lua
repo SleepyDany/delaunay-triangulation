@@ -16,6 +16,9 @@ workspace "DelaunayTriangulation"
 
     local outputDir = "%{cfg.buildcfg}-%{cfg.system}-%{cfg.architecture}"
 
+    local sfmlPath = thirdPartyPath .. "SFML-3.0.2/"
+    local tguiPath = thirdPartyPath .. "TGUI-1.11/"
+
 project "Triangulation"
     kind "ConsoleApp"
     language "C++"
@@ -24,37 +27,84 @@ project "Triangulation"
     targetdir (binariesPath .. outputDir)
     objdir (intermediatePath .. outputDir)
 
+    defines
+    {
+        "SFML_STATIC",
+        "TGUI_STATIC",
+    }
+
     files
     {
         sourcePath .. "/**.h",
-        sourcePath .. "/**.cpp"
+        sourcePath .. "/**.cpp",
     }
 
     includedirs
     {
-        "Source"
+        -- project
+        sourcePath,
+
+        -- thirdparty
+        sfmlPath .. "include/",
+        tguiPath .. "include/",
+    }
+
+    libdirs
+    {
+        -- project
+        binariesPath,
+
+        -- thirdparty
+        sfmlPath .. "lib/",
+        sfmlPath .. "bin/",
+        tguiPath .. "lib/",
+        tguiPath .. "bin/",
     }
 
     filter "system:windows"
         cppdialect "C++20"
-        staticruntime "On"
+        -- staticruntime "on"
         systemversion "latest"
+
+        links
+        {
+            "winmm",
+            "opengl32",
+            "gdi32",
+            "freetype",
+        }
 
     filter "configurations:Debug"
         defines
         {
-            "DEBUG"
+            "_DEBUG"
         }
-        symbols "On"
-        buildoptions "/MTd"
+        symbols "on"
+        -- buildoptions "/MTd"
+
+        links
+        {
+            "sfml-system-s-d",
+            "sfml-window-s-d",
+            "sfml-graphics-s-d",
+            "tgui-s-d",
+        }
 
     filter "configurations:Release"
         defines
         {
             "NDEBUG"
         }
-        optimize "On"
-        buildoptions "/MT"
+        optimize "on"
+        -- buildoptions "/MT"
+
+        links
+        {
+            "sfml-system-s",
+            "sfml-window-s",
+            "sfml-graphics-s",
+            "tgui-s",
+        }
 
 
 -- Clean action
@@ -71,11 +121,11 @@ newaction
             ".vs",
             ".idea",
 
-            -- solution
+            -- project
             "*.sln",
             "*.vcxproj",
-            "*.vcxproj.filter",
-            "*.vcxproj.user"
+            "*.vcxproj.filters",
+            "*.vcxproj.user",
         }
 
         for _, item in ipairs(removeItems) do
